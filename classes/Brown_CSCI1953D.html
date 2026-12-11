@@ -41,66 +41,161 @@ Spring 2027
 
 This course introduces the principles and algorithms that enable teams of robots to work together to explore and map unknown environments. Topics include robot kinematics and sensing, localization, occupancy-grid mapping and SLAM, path planning, frontier-based exploration, consensus, and map merging. Weekly hands-on labs give students practical experience programming mobile robots in simulation and on physical hardware using ROS 2. The course culminates in a team final project in which students design, implement, and evaluate a coordinated multi-robot exploration and mapping system. Students should be both mathematically sophisticated and competent programmers.
 
-**Prerequisites:**  Need to take one course from each of these sets: 
-Robotics: (CSCI 1952D, CSCI 1952Z, OR ARTS 1550/ENGN 1550A) AND AI:(CSCI 0410, 1411, 1470, OR 2470)
+### Course goals
+
+A single robot can map a building; a team can do it faster, more robustly, and in places one robot cannot cover alone. But a team only helps if its members decide who goes where, share what they learn over unreliable links, and combine their partial views into one consistent map. This course teaches the algorithms behind each of those steps and has students build them, one module per week, into a working multi-robot search-and-mapping system. Students should also leave with a realistic sense of where multi-robot systems succeed today and where they still fail.
+
+### Learning outcomes
+
+By the end of the course, students will be able to:
+
+1. Implement and tune probabilistic localization, occupancy-grid mapping and SLAM on a real ROS 2 robot.
+2. Design frontier-based exploration and extend it to coordinated multi-robot exploration with explicit task allocation (greedy, auction-based and optimal assignment).
+3. Analyze distributed consensus algorithms using graph theory, including the conditions under which they converge.
+4. Merge occupancy maps from multiple robots, with and without known relative poses.
+5. Evaluate a multi-robot system quantitatively (coverage over time, map accuracy, distance traveled) against a single-robot baseline.
+6. Plan, build and present a multi-robot system as part of an engineering team.
 
 ## Staff
 
-### Instructor
+### Instructors
 
-![](images/instructor.jpg)
-**Nora Ayanina**
-Office: CIT XXX
+![](images/ayanian.jpg)
+**Nora Ayanian**
+Office: CIT [XXX]
 Office hours: [Day, time]
 [name@brown.edu](mailto:name@brown.edu)
 
-![](images/instructor.jpg)
+![](images/costa-silva.jpg)
 **Thales Costa Silva**
-Office: CIT XXX
+Office: CIT [XXX]
 Office hours: [Day, time]
 [name@brown.edu](mailto:name@brown.edu)
-
 
 ### Teaching Assistants
 
-![](images/ta1.jpg)
-**TA Name**
+![](images/head-ta.jpg)
+**[Head TA Name]**, Head TA
 Office hours: [Day, time, room]
 [ta@brown.edu](mailto:ta@brown.edu)
 
-![](images/ta2.jpg)
-**TA Name**
+![](images/uta.jpg)
+**[UTA Name]**, UTA
 Office hours: [Day, time, room]
 [ta@brown.edu](mailto:ta@brown.edu)
 
 ## Schedule
 
-**Lectures:** [Days, time], CIT XXX
+**Class:** Tuesdays and Thursdays, 10:30am–12:00pm, [Room]. Thursdays are lectures; Tuesdays are labs. Robots and the arena are also available during posted open arena hours.
 
-| Date | Topic |
-|------|-------|
-| Jan 21 | Introduction |
-| Jan 26 | Topic |
-| Jan 28 | Topic |
-| Feb 16 | No class |
-| Mar 11 | Midterm |
-| Mar 23, 25 | Spring break |
-| Apr 22 | Last lecture |
+PR = *Probabilistic Robotics*; RR = reading response due before that lecture. Schedule is subject to change.
 
-**Final exam:** [Date, time]
+| Date | Day | Topic | Reading | Due |
+|------|-----|-------|---------|-----|
+| Jan 28 | Thu | **Lecture:** Course overview, types of multi-robot systems, hardware safety briefing, kinematics and sensing review | Gerkey & Matarić 2004; PR ch. 5–6 | Lab 0 (setup at home) due by Feb 2 |
+| Feb 2 | Tue | **Lab 1:** Driving the robot (teleop, odometry, LiDAR in sim, then on hardware) | | Lab 0 checked |
+| Feb 4 | Thu | **Lecture:** Localization: particle filters, TF for many robots | PR ch. 8 | Teams formed |
+| Feb 9 | Tue | **Lab 2:** AMCL in a known map; multi-robot TF trees | | Lab 1 note |
+| Feb 11 | Thu | **Lecture:** Occupancy grids and log-odds | PR ch. 9 | |
+| Feb 16 | Tue | *No class (long weekend)* | | |
+| Feb 18 | Thu | **Lecture:** SLAM: pose graphs, scan matching, loop closure | PR ch. 11; Cadena et al. 2016 | RR1 |
+| Feb 23 | Tue | **Lab 3:** Occupancy-grid mapping from LiDAR | | Lab 2 note |
+| Feb 25 | Thu | **Lecture:** Path planning and navigation: A*, costmaps, Nav2, multi-robot collision avoidance | van den Berg et al. 2011 | RR2 |
+| Mar 2 | Tue | **Lab 4:** SLAM on hardware; measuring map quality | | Lab 3 note |
+| Mar 4 | Thu | **Lecture:** Frontier-based exploration and information gain | Yamauchi 1997; PR ch. 17 | RR3 |
+| Mar 9 | Tue | **Lab 5:** Two robots navigating one arena with Nav2 | | Lab 4 note |
+| Mar 11 | Thu | **Lecture:** Multi-robot exploration and task allocation: greedy, auctions, Hungarian method (last midterm topic) | Burgard et al. 2005; Zlot et al. 2002 | RR4 |
+| Mar 16 | Tue | **Lab 6:** Frontier detection and single-robot exploration | | Lab 5 note |
+| Mar 18 | Thu | **Lecture:** Consensus and communication: graph Laplacians, limited range, rendezvous, ROS 2 across robots | Olfati-Saber et al. 2007; Bullo ch. 5–7 | RR5; Project proposal |
+| Mar 23 | Tue | **Lab 7:** Coordinated two-robot frontier exploration | | Lab 6 note |
+| Mar 25 | Thu | **Midterm** (in class, closed book): lectures Jan 28 – Mar 11 | Review | Midterm |
+| Mar 30 – Apr 1 | | *Spring Recess* | | |
+| Apr 6 | Tue | **Lab 8:** Consensus and rendezvous in simulation | | Lab 7 note |
+| Apr 8 | Thu | **Lecture:** Map merging and multi-robot SLAM | Birk & Carpin 2006 | |
+| Apr 13 | Tue | **Lab 9:** Merging two robots' maps | | Lab 8 note |
+| Apr 15 | Thu | **Lecture:** Evaluating multi-robot systems: metrics, baselines, sim-to-real gaps | | |
+| Apr 20 | Tue | **Project progress demos** | | Lab 9 note; Progress demo |
+| Apr 22 | Thu | **Lecture:** Field systems, ethics, course wrap-up | Tranzatto et al. 2022 | RR6 |
+| Apr 27 | Tue | **Lab buffer:** catch up a slipped lab, otherwise arena work session | | |
+| Apr 29 | Thu | **Lecture buffer:** catch up a slipped lecture, otherwise final challenge dress rehearsal (last class) | | |
+| Apr 30 – May 11 | | *Reading Period:* no class meetings; optional open arena hours for project work | | |
+| May 12 – 21 | | **Final challenge and showcase** (date set by the exam schedule) | | Final challenge; Final report and code |
+
+**Final challenge:** The date is set by the Registrar's exam schedule and will be posted here.
 
 ## Assignments
 
-[Assignments description.]
+### Grading
+
+| Component | Weight | Done as | When |
+|-----------|--------|---------|------|
+| Labs (10) | 25% | Team, adjusted by peer assessment | Weekly, Feb 2 – Apr 13 |
+| Reading responses (6) | 10% | Individual | Before selected Thursday lectures |
+| Midterm exam | 20% | Individual, closed book, in class | Mar 25 |
+| Project proposal | 5% | Team | Mar 18 |
+| Project progress demo | 10% | Team | Apr 20 |
+| Final challenge | 15% | Team | Finals period |
+| Final report and code | 15% | Team, adjusted by peer assessment | Finals period |
+| **Total** | **100%** | | |
+
+## Policies
+
+### Attendance
+
+The course is in person. Tuesday lab sessions are required, because teammates depend on each other and hardware time cannot be made up easily.
+
+### Late work
+
+Each student has three late days for lab notes and reading responses, used in whole days without asking. After that, late work loses 10% per day. Extensions beyond that need a valid reason, requested at least 24 hours before the deadline. Project deadlines (proposal, progress demo, final challenge) are scheduled arena sessions and cannot be moved, except for religious observance, SAS accommodations, or a dean's note.
+
+### Religious observance
+
+Students who will miss a deadline, exam or project session because of religious observance should tell the instructors within the first four weeks of the semester, or as soon as possible after the date is announced, so we can make reasonable accommodations.
+
+### Lab safety and equipment
+
+Everyone completes a safety briefing before touching hardware. Robots run only in the arena, never unattended, with a teammate ready to stop them. Report damaged equipment right away; accidents are expected and are not penalized when reported. At the end of each session, robots go back on their chargers and the arena is reset.
+
+### Accessibility and accommodations
+
+Brown University is committed to full inclusion of all students. Please inform us early in the term if you may require accommodations or modification of any course procedures. You may speak with us after class, during office hours, or by appointment. If you need in-classroom accommodations, please reach out to Student Accessibility Services (SAS) for their assistance ([sas@brown.edu](mailto:sas@brown.edu), 401-863-9588). Undergraduates in need of short-term academic advice or support can contact an academic dean in the College by emailing [college@brown.edu](mailto:college@brown.edu). Graduate students may contact one of the deans in the Graduate School by emailing [graduate_school@brown.edu](mailto:graduate_school@brown.edu).
+
+### Wellness
+
+Mental health concerns or stressful events may lead to diminished academic performance or reduce your ability to participate in daily activities. Free, confidential mental health services are available through Counseling and Psychological Services (CAPS): [brown.edu/caps](https://www.brown.edu/caps).
+
+### Academic integrity and collaboration
+
+Students are expected to follow the [Brown Academic Code](https://college.brown.edu/design-your-education/academic-policies/academic-code); graduate students follow the [Graduate Student Academic Code](https://graduateschool.brown.edu/academics-research/rules-regulations/academic-code). Discussing ideas, concepts and debugging strategies across teams is encouraged. Code, lab notes and reports must be your own team's work; reading responses and the midterm are individual. Using open-source ROS 2 packages is allowed and expected where a lab says so, but must be credited in the code and report.
+
+### Use of AI tools
+
+AI tools may be used to explain concepts, look up ROS 2 documentation, debug errors, and check grammar. They may not be used to write the core algorithm in Labs 3, 6, 7, 8 and 9 (occupancy grid, frontier detection, multi-robot allocation, consensus, map merging); implementing these yourself is the point of those labs. AI coding assistants may be used for the final project with disclosure. Any use must be described in a short note at the end of the submission (tool, date, what it was used for). AI tools are not allowed in the midterm or reading responses. When in doubt, ask.
 
 ## Resources
 
-**Textbook:** [*Book Title*](https://example.com), Author(s).
+There are no required costs. All texts are available free online or through the Brown library, and all robots, sensors and lab equipment are provided. Robots do not leave the lab.
 
-**Recommended:**
+**Main text:** *Probabilistic Robotics*, S. Thrun, W. Burgard, D. Fox (MIT Press, 2005). Available through the Brown library.
 
-- [*Book Title*](https://example.com), Author(s)
-- [*Book Title*](https://example.com), Author(s)
+**Supporting texts (free online):**
+
+- *Lectures on Network Systems*, F. Bullo (consensus and graph theory)
+- [*Planning Algorithms*](http://planning.cs.uiuc.edu/), S. LaValle
+
+**Software:** A course Docker image with ROS 2 Jazzy, Gazebo Harmonic and the course robot and arena models. You need a laptop that can run Docker (Linux or Mac). [Instructions for students without a suitable laptop.]
+
+### Reading list
+
+- Gerkey, B. P. & Matarić, M. J. (2004). A formal analysis and taxonomy of task allocation in multi-robot systems. *International Journal of Robotics Research*, 23(9), 939–954. [doi:10.1177/0278364904045564](https://doi.org/10.1177/0278364904045564)
+- Cadena, C., Carlone, L., Carrillo, H., Latif, Y., Scaramuzza, D., Neira, J., Reid, I. & Leonard, J. J. (2016). Past, present, and future of simultaneous localization and mapping: Toward the robust-perception age. *IEEE Transactions on Robotics*, 32(6), 1309–1332. [doi:10.1109/TRO.2016.2624754](https://doi.org/10.1109/TRO.2016.2624754)
+- van den Berg, J., Guy, S. J., Lin, M. & Manocha, D. (2011). Reciprocal n-body collision avoidance. In *Robotics Research: The 14th International Symposium ISRR*, Springer Tracts in Advanced Robotics, vol. 70, 3–19. [doi:10.1007/978-3-642-19457-3_1](https://doi.org/10.1007/978-3-642-19457-3_1)
+- Yamauchi, B. (1997). A frontier-based approach for autonomous exploration. In *Proceedings of IEEE CIRA*, 146–151. [doi:10.1109/CIRA.1997.613851](https://doi.org/10.1109/CIRA.1997.613851)
+- Burgard, W., Moors, M., Stachniss, C. & Schneider, F. (2005). Coordinated multi-robot exploration. *IEEE Transactions on Robotics*, 21(3).
+- Zlot, R., Stentz, A., Dias, M. B. & Thayer, S. (2002). Multi-robot exploration controlled by a market economy. In *Proceedings of IEEE ICRA*, vol. 3, 3016–3023. [doi:10.1109/ROBOT.2002.1013690](https://doi.org/10.1109/ROBOT.2002.1013690)
+- Olfati-Saber, R., Fax, J. A. & Murray, R. M. (2007). Consensus and cooperation in networked multi-agent systems. *Proceedings of the IEEE*, 95(1), 215–233.
+- Birk, A. & Carpin, S. (2006). Merging occupancy grid maps from multiple robots. *Proceedings of the IEEE*, 94(7), 1384–1397. [doi:10.1109/JPROC.2006.876965](https://doi.org/10.1109/JPROC.2006.876965)
+- Tranzatto, M. et al. (2022). CERBERUS in the DARPA Subterranean Challenge. *Science Robotics*, 7(66), eabp9742. [doi:10.1126/scirobotics.abp9742](https://doi.org/10.1126/scirobotics.abp9742)
 
 <!-- ==================== STOP EDITING HERE ==================== -->
 </script>
